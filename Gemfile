@@ -61,6 +61,8 @@ end
 
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
+  # From GitHub for its fix for Chrome 158, which isn't in a release yet (3.40.0 is the latest).
+  # Go back to the released gem once a newer one is out.
+  gem "capybara", github: "teamcapybara/capybara", ref: "0a1a87bbcee0b1380e3aa547cabc062e35946fdb"
   gem "selenium-webdriver"
 end
