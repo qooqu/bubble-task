@@ -24,7 +24,9 @@ services:
       - chrome
 
   chrome:
-    image: selenium/standalone-chromium:155.0-20261010
+    # Google Chrome, like CI. Pulled on every start to keep up with the CI runner's Chrome.
+    image: selenium/standalone-chrome:latest
+    pull_policy: always
     shm_size: 2gb
 
 volumes:

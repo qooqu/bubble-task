@@ -53,3 +53,5 @@ docker compose exec web bundle update                                # then bin/
   4. Fix any deprecation warnings from the test run, then run `bin/ci`. Read the [upgrade guide](https://guides.rubyonrails.org/upgrading_ruby_on_rails.html) for that version.
 - Bump Ruby when a patch release is out, in `.ruby-version`, `Dockerfile` and `Dockerfile.dev`. That also brings in a fresh base image.
 - After updating Kamal, run `bin/kamal proxy reboot` to pick up a newer kamal-proxy.
+- Capybara comes from a GitHub commit, because the fix for Chrome 158 isn't in a release yet. Once a release after 3.40.0 is out, change the Gemfile back to plain `gem "capybara"` and run `docker compose exec web bundle update capybara`.
+- The `chrome` service pulls the latest Google Chrome on every `docker compose up`, so local system tests keep up with CI's Chrome.
