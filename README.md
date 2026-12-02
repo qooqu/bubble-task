@@ -43,7 +43,7 @@ Everything else is by hand, about once a month:
 ```sh
 ssh -p 3768 root@207.241.173.35 'apt update && apt full-upgrade -y'  # Docker and other non-security packages
 ssh -p 3768 root@207.241.173.35 'cat /var/run/reboot-required'      # if it exists, reboot
-rdocker compose exec web bundle update                                # then bin/ci, PR, merge and deploy
+docker compose exec web bundle update                                # then bin/ci, PR, merge and deploy
 ```
 
 - The Gemfile pins Rails to `~> 8.1.4`, so `bundle update` only brings in 8.1.x patch releases. Upgrading to a new minor or major version (8.2, 9.0) is its own PR:
